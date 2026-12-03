@@ -414,16 +414,6 @@ export const menuData: MenuDataItem[] = [
     destacado: true,
   },
   {
-    id: 'des-02',
-    categoria: 'Desayunos',
-    slugCategoria: 'desayunos',
-    nombre: 'Desayuno Super',
-    descripcion: 'Huevos al gusto, frijoles volteados o parados, plátanos fritos, chirmol, queso y crema. Incluye café o jugo, pan o tortilla.',
-    precioQ: 45.00,
-    imagen: '/images/promo-desayuno.jpg',
-    destacado: false,
-  },
-  {
     id: 'des-03',
     categoria: 'Desayunos',
     slugCategoria: 'desayunos',
@@ -647,16 +637,6 @@ export const menuData: MenuDataItem[] = [
   },
 
   // ================= PIZZAS, PASTAS Y LASAÑAS =================
-  {
-    id: 'piz-01',
-    categoria: 'Pizzas, Pastas y Lasañas',
-    slugCategoria: 'pizzas-y-lasanas',
-    nombre: 'Lasaña Bolognesa Gratinada',
-    descripcion: 'Combinación de carne molida, salsa italiana con queso mozzarella y parmesano, acompañada con ensalada verde.',
-    precioQ: 63.00,
-    imagen: '/images/lasana-bolonesa.jpg',
-    destacado: true,
-  },
   {
     id: 'piz-02',
     categoria: 'Pizzas, Pastas y Lasañas',
@@ -1150,16 +1130,6 @@ export const menuData: MenuDataItem[] = [
 
   // ================= PROMOCIONES =================
   {
-    id: 'pro-01',
-    categoria: 'Promociones',
-    slugCategoria: 'promociones',
-    nombre: 'Desayuno Súper 2x1',
-    descripcion: 'Lunes a Viernes. Dos desayunos súper completos con huevos al gusto, frijoles, plátanos y café.',
-    precioQ: 59.00,
-    imagen: '/images/promo-desayuno.jpg',
-    destacado: true,
-  },
-  {
     id: 'pro-02',
     categoria: 'Promociones',
     slugCategoria: 'promociones',
@@ -1168,16 +1138,6 @@ export const menuData: MenuDataItem[] = [
     precioQ: 59.00,
     imagen: '/images/desayuno-loroco.jpg',
     destacado: false,
-  },
-  {
-    id: 'pro-03',
-    categoria: 'Promociones',
-    slugCategoria: 'promociones',
-    nombre: 'Lasañas 2x1 (Lunes a Viernes)',
-    descripcion: 'Especial de la semana: dos porciones de lasaña bolognesa gratinada. Aplica solo en restaurante o autoservicio.',
-    precioQ: 63.00,
-    imagen: '/images/promo-lasana.jpg',
-    destacado: true,
   },
   {
     id: 'pro-04',
