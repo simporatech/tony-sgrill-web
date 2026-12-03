@@ -106,20 +106,6 @@ export const SITE_CONTENT = {
   },
   promos: [
     {
-      id: 'promo-1',
-      emoji: '🍳',
-      badge: 'Lunes a Viernes',
-      badgeColor: '#D90302',
-      title: 'Desayuno Súper 2x1',
-      highlightPrice: 'Q59.00',
-      schedule: 'Lunes a Viernes • 7:00 – 11:00 AM',
-      description:
-        'Dos desayunos completos con huevos al gusto, frijoles volteados de la casa, plátanos fritos, queso fresco, crema y café de altura.',
-      terms: 'Válido exclusivamente para consumo en restaurante.',
-      accentColor: '#D90302',
-      image: '/images/promo-desayuno.jpg',
-    },
-    {
       id: 'promo-2',
       emoji: '🌼',
       badge: 'Lunes a Viernes',
@@ -132,20 +118,6 @@ export const SITE_CONTENT = {
       terms: 'Disponible de lunes a viernes en horario de desayunos.',
       accentColor: '#03AF45',
       image: '/images/desayuno-loroco.jpg',
-    },
-    {
-      id: 'promo-3',
-      emoji: '🍝',
-      badge: 'Especial de la Semana',
-      badgeColor: '#D90302',
-      title: 'Lasañas 2x1',
-      highlightPrice: 'Q63.00',
-      schedule: 'Lunes a Viernes',
-      description:
-        '¡Doble porción de placer italiano! Pasta artesanal, salsa boloñesa con carne molida, queso mozzarella y parmesano gratinado con ensalada verde.',
-      terms: 'Aplica solo en restaurante o autoservicio.',
-      accentColor: '#D90302',
-      image: '/images/promo-lasana.jpg',
     },
     {
       id: 'promo-4',
