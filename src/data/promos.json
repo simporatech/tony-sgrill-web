@@ -1,22 +1,5 @@
 [
   {
-    "id": "promo-1796403133829",
-    "emoji": "🔥",
-    "badge": "PRUEBA",
-    "badgeColor": "#D90302",
-    "title": "PRUEBA",
-    "name": "PRUEBA",
-    "highlightPrice": "Q150",
-    "price": "Q150",
-    "category": "Promociones",
-    "schedule": "Todos los días",
-    "description": "PRUEBA",
-    "terms": "Promoción válida en Tony’s Grill.",
-    "accentColor": "#D90302",
-    "image": "/images/uploads/1796403130974-hero-tonys-grill.jpg",
-    "active": true
-  },
-  {
     "id": "promo-2",
     "emoji": "🌼",
     "badge": "Lunes a Viernes",
