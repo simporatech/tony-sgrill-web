@@ -9,6 +9,7 @@ import { TermsPage } from './pages/TermsPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { MaintenancePage } from './pages/MaintenancePage';
+import { AdminPage } from './pages/AdminPage';
 import { DataErrorBoundary } from './components/DataErrorBoundary';
 import { CallOrderModal } from './components/CallOrderModal';
 import { MobileFloatingActionBar } from './components/MobileFloatingActionBar';
@@ -19,6 +20,7 @@ function AppContent() {
   const location = useLocation();
 
   const isLandingPage = location.pathname === '/';
+  const isAdminRoute = location.pathname === '/admin';
   const isExplicitMaintenanceRoute =
     location.pathname === '/mantenimiento' || location.pathname === '/maintenance';
 
@@ -31,7 +33,7 @@ function AppContent() {
       <RouteSeoManager />
 
       <div className="min-h-screen bg-[#080808] text-zinc-100 flex flex-col font-sans selection:bg-[#D90302] selection:text-white pb-20 md:pb-0">
-        <Navbar />
+        {!isAdminRoute && <Navbar />}
 
         <main className="flex-grow">
           <DataErrorBoundary>
@@ -39,6 +41,7 @@ function AppContent() {
               <Route path="/" element={<LandingPage />} />
               <Route path="/menu-pdf" element={<PdfMenuPage />} />
               <Route path="/menu" element={<WebMenuPage />} />
+              <Route path="/admin" element={<AdminPage />} />
               <Route path="/terminos-y-condiciones" element={<TermsPage />} />
               <Route path="/politicas-de-privacidad" element={<PrivacyPage />} />
               <Route path="/mantenimiento" element={<MaintenancePage />} />
@@ -48,10 +51,10 @@ function AppContent() {
           </DataErrorBoundary>
         </main>
 
-        {!isLandingPage && <Footer />}
+        {!isLandingPage && !isAdminRoute && <Footer />}
 
-        <MobileFloatingActionBar />
-        <CallOrderModal />
+        {!isAdminRoute && <MobileFloatingActionBar />}
+        {!isAdminRoute && <CallOrderModal />}
       </div>
     </>
   );

@@ -163,6 +163,7 @@ export const WebMenuPage: React.FC = () => {
 
     if (slug === 'promociones') {
       return SITE_CONTENT.promos
+        .filter((p) => p.active !== false)
         .filter(
           (p) =>
             !q ||
@@ -183,6 +184,7 @@ export const WebMenuPage: React.FC = () => {
 
     return menuData
       .filter((item: MenuDataItem) => {
+        if (item.active === false) return false;
         if (item.slugCategoria !== slug) return false;
         if (!q) return true;
         return (
