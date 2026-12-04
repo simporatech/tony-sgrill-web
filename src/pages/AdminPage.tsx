@@ -114,6 +114,13 @@ export const AdminPage: React.FC = () => {
   const [formDescription, setFormDescription] = useState('');
   const [formImage, setFormImage] = useState('');
   const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [modalError, setModalError] = useState('');
+  const [localPreviews, setLocalPreviews] = useState<Record<string, string>>({});
+
+  const getImageSrc = (imgPath?: string) => {
+    if (!imgPath) return '';
+    return localPreviews[imgPath] || imgPath;
+  };
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -199,6 +206,7 @@ export const AdminPage: React.FC = () => {
     setFormDescription('');
     setFormImage('');
     setActionError('');
+    setModalError('');
     setModalOpen(true);
   };
 
@@ -211,6 +219,7 @@ export const AdminPage: React.FC = () => {
     setFormDescription(promo.description || '');
     setFormImage(promo.image || '');
     setActionError('');
+    setModalError('');
     setModalOpen(true);
   };
 
@@ -222,6 +231,7 @@ export const AdminPage: React.FC = () => {
     setFormDescription(item.descripcion || item.description || '');
     setFormImage(item.imagen || item.image || '');
     setActionError('');
+    setModalError('');
     setModalOpen(true);
   };
 
@@ -231,6 +241,7 @@ export const AdminPage: React.FC = () => {
 
     setIsUploadingImage(true);
     setActionError('');
+    setModalError('');
     try {
       const compressed = await imageCompression(file, {
         maxSizeMB: 0.25,
@@ -255,12 +266,15 @@ export const AdminPage: React.FC = () => {
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.path) {
-        throw new Error(data.error || 'No se pudo subir la foto.');
+        throw new Error(data.error || `Error (${res.status}) al subir la foto a GitHub.`);
       }
 
+      setLocalPreviews((prev) => ({ ...prev, [data.path]: base64 }));
       setFormImage(data.path);
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : 'Error al procesar o subir la foto.');
+      const msg = err instanceof Error ? err.message : 'Error al procesar o subir la foto.';
+      setModalError(msg);
+      setActionError(msg);
     } finally {
       setIsUploadingImage(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -644,7 +658,7 @@ export const AdminPage: React.FC = () => {
                     <div className="flex items-start gap-3">
                       {promo.image && (
                         <img
-                          src={promo.image}
+                          src={getImageSrc(promo.image)}
                           alt={promo.title}
                           className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 border border-white/10"
                         />
@@ -712,7 +726,7 @@ export const AdminPage: React.FC = () => {
                     <div className="flex items-start gap-3">
                       {item.imagen && (
                         <img
-                          src={item.imagen}
+                          src={getImageSrc(item.imagen)}
                           alt={item.nombre}
                           className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 border border-white/10"
                         />
@@ -912,11 +926,18 @@ export const AdminPage: React.FC = () => {
                 {formImage && (
                   <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[#080808] border border-white/10">
                     <img
-                      src={formImage}
+                      src={getImageSrc(formImage)}
                       alt="Vista previa"
                       className="w-16 h-16 rounded-lg object-cover shrink-0"
                     />
                     <span className="text-xs text-zinc-400 truncate">{formImage}</span>
+                  </div>
+                )}
+
+                {modalError && (
+                  <div className="p-3.5 rounded-xl bg-[#D90302]/20 border-2 border-[#D90302] text-red-100 flex items-start gap-2.5 text-sm font-semibold">
+                    <AlertCircle className="w-5 h-5 text-[#D90302] shrink-0 mt-0.5" />
+                    <span>{modalError}</span>
                   </div>
                 )}
 
@@ -963,3 +984,4 @@ export const AdminPage: React.FC = () => {
     </div>
   );
 };
+

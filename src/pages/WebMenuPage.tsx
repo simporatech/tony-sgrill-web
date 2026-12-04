@@ -162,7 +162,7 @@ export const WebMenuPage: React.FC = () => {
     const q = searchQuery.trim().toLowerCase();
 
     if (slug === 'promociones') {
-      return SITE_CONTENT.promos
+      const promoRows: CompactMenuRow[] = SITE_CONTENT.promos
         .filter((p) => p.active !== false)
         .filter(
           (p) =>
@@ -180,6 +180,32 @@ export const WebMenuPage: React.FC = () => {
           featured: true,
           badge: p.badge,
         }));
+
+      const seenNames = new Set(promoRows.map((r) => r.name.trim().toLowerCase()));
+      const menuPromoRows: CompactMenuRow[] = menuData
+        .filter((item: MenuDataItem) => {
+          if (item.active === false) return false;
+          const isPromoCat =
+            item.slugCategoria === 'promociones' ||
+            item.categoria?.toLowerCase() === 'promociones';
+          if (!isPromoCat) return false;
+          if (!q) return true;
+          return (
+            item.nombre.toLowerCase().includes(q) ||
+            (item.descripcion && item.descripcion.toLowerCase().includes(q))
+          );
+        })
+        .filter((item) => !seenNames.has(item.nombre.trim().toLowerCase()))
+        .map((item) => ({
+          id: item.id,
+          name: item.nombre,
+          description: item.descripcion,
+          priceDisplay: item.precioLabel || `Q${Number(item.precioQ).toFixed(2)}`,
+          featured: item.destacado,
+          badge: 'Promoción',
+        }));
+
+      return [...promoRows, ...menuPromoRows];
     }
 
     return menuData

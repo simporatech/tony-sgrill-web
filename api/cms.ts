@@ -111,8 +111,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return res.status(400).json({ error: 'Falta la imagen en base64.' });
     }
 
-    const cleanBase64 = rawBase64.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, '');
-    const safeName = sanitizeFilename(rawFilename);
+    const cleanBase64 = rawBase64.replace(/^data:[^;]+;base64,/, '').trim();
+    const safeName =
+      rawFilename
+        .replace(/[^a-zA-Z0-9.-]/g, '-')
+        .toLowerCase()
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '') || 'imagen.jpg';
     const fileName = `${Date.now()}-${safeName}`;
     const repoPath = `public/images/uploads/${fileName}`;
     const publicPath = `/images/uploads/${fileName}`;
@@ -128,7 +133,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
     if (!putRes.ok) {
       return res.status(putRes.status || 502).json({
-        error: putRes.data?.message || 'Error al subir la imagen a GitHub.',
+        error: `Error GitHub (${putRes.status}): ${putRes.data?.message || 'Error al subir la imagen a GitHub.'}`,
       });
     }
 
@@ -185,3 +190,4 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   return res.status(400).json({ error: 'Acción no reconocida.' });
 }
+
