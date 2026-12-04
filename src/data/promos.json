@@ -14,7 +14,7 @@
     "terms": "Promoción válida en Tony’s Grill.",
     "accentColor": "#D90302",
     "image": "/images/uploads/1796402757759-aire-mar-y-tierra.jpg",
-    "active": true
+    "active": false
   },
   {
     "id": "promo-2",
