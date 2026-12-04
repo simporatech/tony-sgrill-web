@@ -1,5 +1,21 @@
 [
   {
+    "id": "dish-1796402032860",
+    "name": "PRUEBA",
+    "nombre": "PRUEBA",
+    "price": 150,
+    "precioQ": 150,
+    "category": "promociones",
+    "categoria": "Promociones",
+    "slugCategoria": "promociones",
+    "description": "PRUEBA",
+    "descripcion": "PRUEBA",
+    "image": "/images/uploads/1796402028603-favicon.png",
+    "imagen": "/images/uploads/1796402028603-favicon.png",
+    "destacado": false,
+    "active": true
+  },
+  {
     "id": "car-01",
     "categoria": "Asados, Combos y Pollo",
     "slugCategoria": "asados-y-carnes",
