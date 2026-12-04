@@ -164,22 +164,28 @@ export const WebMenuPage: React.FC = () => {
     if (slug === 'promociones') {
       const promoRows: CompactMenuRow[] = SITE_CONTENT.promos
         .filter((p) => p.active !== false)
-        .filter(
-          (p) =>
-            !q ||
-            p.title.toLowerCase().includes(q) ||
-            p.description.toLowerCase().includes(q) ||
-            p.badge.toLowerCase().includes(q) ||
-            p.schedule.toLowerCase().includes(q)
-        )
-        .map((p) => ({
-          id: p.id,
-          name: p.title,
-          description: `${p.schedule ? `${p.schedule} · ` : ''}${p.description}`,
-          priceDisplay: p.highlightPrice,
-          featured: true,
-          badge: p.badge,
-        }));
+        .filter((p) => {
+          const title = (p.title || p.name || '').toLowerCase();
+          const desc = (p.description || '').toLowerCase();
+          const badge = (p.badge || '').toLowerCase();
+          const schedule = (p.schedule || '').toLowerCase();
+          return !q || title.includes(q) || desc.includes(q) || badge.includes(q) || schedule.includes(q);
+        })
+        .map((p) => {
+          const name = p.title || p.name || 'Promoción Especial';
+          const descText = p.description || '';
+          const schedulePrefix = p.schedule ? `${p.schedule} · ` : '';
+          const priceStr =
+            p.highlightPrice || (p.price !== undefined ? String(p.price) : '');
+          return {
+            id: p.id,
+            name,
+            description: `${schedulePrefix}${descText}`.trim() || 'Promoción vigente en restaurante.',
+            priceDisplay: priceStr || 'Consultar',
+            featured: true,
+            badge: p.badge || 'Promoción',
+          };
+        });
 
       const seenNames = new Set(promoRows.map((r) => r.name.trim().toLowerCase()));
       const menuPromoRows: CompactMenuRow[] = menuData
@@ -190,17 +196,16 @@ export const WebMenuPage: React.FC = () => {
             item.categoria?.toLowerCase() === 'promociones';
           if (!isPromoCat) return false;
           if (!q) return true;
-          return (
-            item.nombre.toLowerCase().includes(q) ||
-            (item.descripcion && item.descripcion.toLowerCase().includes(q))
-          );
+          const itemName = (item.nombre || item.name || '').toLowerCase();
+          const itemDesc = (item.descripcion || item.description || '').toLowerCase();
+          return itemName.includes(q) || itemDesc.includes(q);
         })
-        .filter((item) => !seenNames.has(item.nombre.trim().toLowerCase()))
+        .filter((item) => !seenNames.has((item.nombre || item.name || '').trim().toLowerCase()))
         .map((item) => ({
           id: item.id,
-          name: item.nombre,
-          description: item.descripcion,
-          priceDisplay: item.precioLabel || `Q${Number(item.precioQ).toFixed(2)}`,
+          name: item.nombre || item.name || 'Promoción',
+          description: item.descripcion || item.description || 'Promoción vigente en restaurante.',
+          priceDisplay: item.precioLabel || `Q${Number(item.precioQ ?? item.price ?? 0).toFixed(2)}`,
           featured: item.destacado,
           badge: 'Promoción',
         }));
@@ -347,7 +352,33 @@ export const WebMenuPage: React.FC = () => {
               {OPEN_CATEGORIES.map((cat) => {
                 const isPromos = cat.slug === 'promociones';
                 const allRows = getRowsForCategory(cat.slug);
-                const gallery = CATEGORY_PDF_PAGES[cat.slug] || [];
+                const baseGallery = CATEGORY_PDF_PAGES[cat.slug] || [];
+                const seenImages = new Set(baseGallery.map((g) => g.image));
+                const dynamicImages = (
+                  isPromos
+                    ? SITE_CONTENT.promos
+                        .filter((p) => p.active !== false && Boolean(p.image))
+                        .map((p) => ({
+                          title: p.title || p.name || 'Promoción',
+                          image: p.image as string,
+                        }))
+                    : menuData
+                        .filter(
+                          (item) =>
+                            item.active !== false &&
+                            item.slugCategoria === cat.slug &&
+                            Boolean(item.imagen || item.image)
+                        )
+                        .map((item) => ({
+                          title: item.nombre || item.name || 'Platillo',
+                          image: (item.imagen || item.image) as string,
+                        }))
+                ).filter((entry) => {
+                  if (!entry.image || seenImages.has(entry.image)) return false;
+                  seenImages.add(entry.image);
+                  return true;
+                });
+                const gallery = [...baseGallery, ...dynamicImages];
                 const isHighlighted = highlightedSlug === cat.slug;
                 const isSearching = searchQuery.trim() !== '';
                 const isExpanded = Boolean(expandedCategories[cat.slug]) || isSearching;

@@ -11,6 +11,52 @@ export interface MenuItem {
   image: string;
 }
 
+interface RawPromoInput {
+  id?: string;
+  name?: string;
+  title?: string;
+  titulo?: string;
+  price?: string | number;
+  precio?: string | number;
+  highlightPrice?: string;
+  category?: string;
+  active?: boolean;
+  emoji?: string;
+  badge?: string;
+  tag?: string;
+  badgeColor?: string;
+  schedule?: string;
+  description?: string;
+  descripcion?: string;
+  terms?: string;
+  accentColor?: string;
+  image?: string;
+  imagen?: string;
+}
+
+function normalizePromo(raw: RawPromoInput, index: number): PromoItem {
+  const title = raw.title || raw.name || raw.titulo || 'Promoción Especial';
+  const rawPrice = raw.highlightPrice ?? raw.price ?? raw.precio ?? '';
+  const highlightPrice = typeof rawPrice === 'number' ? `Q${rawPrice.toFixed(2)}` : String(rawPrice);
+  return {
+    id: raw.id || `promo-${index}`,
+    name: raw.name || title,
+    title,
+    price: raw.price ?? highlightPrice,
+    highlightPrice,
+    category: raw.category || 'Promociones',
+    active: raw.active !== false,
+    emoji: raw.emoji || '🔥',
+    badge: raw.badge || raw.tag || 'Promoción',
+    badgeColor: raw.badgeColor || '#D90302',
+    schedule: raw.schedule || '',
+    description: raw.description || raw.descripcion || '',
+    terms: raw.terms || '',
+    accentColor: raw.accentColor || '#D90302',
+    image: raw.image || raw.imagen || '',
+  };
+}
+
 export interface PromoItem {
   id: string;
   name?: string;
@@ -109,7 +155,9 @@ export const SITE_CONTENT = {
     facebookUrl: 'https://facebook.com/tonysgrillgt',
     domain: 'tonysgrillgt.com',
   },
-  promos: (promosJson as PromoItem[]).filter((p) => p.active !== false),
+  promos: (promosJson as RawPromoInput[])
+    .filter((p) => p.active !== false)
+    .map(normalizePromo),
 };
 
 export const FEATURED_DISHES: MenuItem[] = [
