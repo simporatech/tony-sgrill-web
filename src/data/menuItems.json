@@ -1,5 +1,21 @@
 [
   {
+    "id": "dish-1796402347966",
+    "name": "PRUEBA",
+    "nombre": "PRUEBA",
+    "price": 150,
+    "precioQ": 150,
+    "category": "desayunos",
+    "categoria": "Desayunos",
+    "slugCategoria": "desayunos",
+    "description": "PRUEBA",
+    "descripcion": "PRUEBA",
+    "image": "/images/uploads/1796402345232-logo.png",
+    "imagen": "/images/uploads/1796402345232-logo.png",
+    "destacado": false,
+    "active": true
+  },
+  {
     "id": "dish-1796402032860",
     "name": "PRUEBA",
     "nombre": "PRUEBA",
@@ -13,7 +29,7 @@
     "image": "/images/uploads/1796402028603-favicon.png",
     "imagen": "/images/uploads/1796402028603-favicon.png",
     "destacado": false,
-    "active": true
+    "active": false
   },
   {
     "id": "car-01",
